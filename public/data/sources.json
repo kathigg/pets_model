@@ -13,7 +13,7 @@
       "training",
       "resources"
     ],
-    "text": "MDI's public PET hub helps education agencies and researchers explore privacy-enhancing technologies for responsible data use, analysis, and sharing. It links to training and project examples, including a PET primer, a rounding-versus-random-noise resource, a synthetic-data binder, quick privacy improvements, a Summer Institute packet, and an ARData pilot report. The hub is a resource directory, not an assessment of which PET fits a specific case.",
+    "text": "MDI's public PET hub introduces its education-data work and links to training, tools, and project examples. It is a resource directory, not an assessment that every linked publication is current or that a particular PET fits a specific use case.",
     "drafted_at": "2026-10-27",
     "review_status": "draft",
     "reviewed_at": null,

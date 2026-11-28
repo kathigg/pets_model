@@ -1,6 +1,6 @@
 # Public source policy
 
-Only public PET resources may enter `public/data/sources.json`. Each chunk is a short original paraphrase tied to a specific URL and publisher, with a draft date, review status, jurisdiction, and source role. The current 53 summaries are drafts: their source links and metadata have been recorded, but their claims have not received a documented source-by-source expert review. Do not copy paragraphs or tables wholesale. A source title or URL does not establish publication rights for an attached file.
+Only public PET resources may enter `public/data/sources.json`. Each chunk is a short original paraphrase tied to a specific URL and publisher, with a draft date, review status, jurisdiction, and source role. The current 58 summaries are drafts: their source links and metadata have been recorded, but their claims have not received a documented source-by-source expert review. Do not copy paragraphs or tables wholesale. A source title or URL does not establish publication rights for an attached file.
 
 ## Review gate
 
@@ -12,13 +12,15 @@ For each addition:
 4. Check PET terminology, including differential privacy budget direction, trusted execution versus trusted research environments, and the limits of hashing and synthetic data.
 5. Run `npm run check` and inspect answers that should cite the new chunk. A valid citation ID does not prove the answer's claim is supported.
 
-The validator permits listed MDI, NIST, ICO, U.S. Department of Education, GOV.UK, and PubMed Central hosts, two exact CRAN package pages, plus three exact MDI report links on Box. This allowlist is a URL check, not proof that a summary is accurate or a report link is publicly accessible. The Box links require an MDI landing page. Change the allowlist in `scripts/validate-corpus.mjs` only after reviewing a new publisher.
+The validator permits listed MDI, NIST, ICO, U.S. Department of Education, GOV.UK, PubMed Central, America's DataHub, and IEEE Digital Privacy hosts, two exact CRAN package pages, plus three exact MDI report links on Box. This allowlist is a URL check, not proof that a summary is accurate or a report link is publicly accessible. The Box links require an MDI landing page. Change the allowlist in `scripts/validate-corpus.mjs` only after reviewing a new publisher.
 
 ## Exclusions and use in the model
 
 Do not add internal meeting notes, partner contact sheets, grant budgets, unfinished PET sheets, draft slide decks, unverified public-link inventories, private repositories, raw datasets, user chats, or documents whose release rights are unclear. Supplied attachments are excluded as files even when an attachment matches a public report; use the publisher's public page or report link.
 
 Confidential NYSED meeting notes remain local. The hosted chatbot does not retrieve them or include them in citations or “Why this answer.”
+
+The MDI PET hub is a directory, and its links are not themselves evidence that a publication is current. Do not recommend a linked document solely because it appears on the hub. A direct corpus note requires its own review under the gate above.
 
 The Cloud Run server sends retrieved **public** summaries to Vertex AI as evidence. A visitor's question, earlier topic for a short follow-up, recent conversation, case facts, and rule summary may also be sent when Gemini is active. General PET questions do not send the saved case profile or decision rules. Eligible public research questions use Vertex AI Google Search grounding. These dynamic web pages are linked in the answer but never added automatically to the corpus; a link from grounded search is not an expert review. Pattern-based routing tries to keep confidential case details out of Search, but it does not make visitor input safe to share. Do not enter protected or confidential case details. Provider and host retention require separate review.
 
