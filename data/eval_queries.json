@@ -17,5 +17,16 @@
   {"query":"What is the difference between synthpop and tidysynthesis?","expected_ids":["cran-synthpop-package","cran-tidysynthesis-package"]},
   {"query":"whats the difference between synhpop and tidy synethesis","expected_ids":["cran-synthpop-package","cran-tidysynthesis-package"]},
   {"query":"What did NYSED test with MDI for cross-agency linkage?","expected_ids":["mdi-nysed-clean-room-overview"]},
-  {"query":"How does the quality of linkage variables affect false and missed matches?","expected_ids":["uk-linkage-quality-assessment"]}
+  {"query":"How does the quality of linkage variables affect false and missed matches?","expected_ids":["uk-linkage-quality-assessment"]},
+  {"query":"Can fully homomorphic encryption let a service compute on records without decrypting them?","expected_ids":["nist-crypto-fhe"]},
+  {"query":"How does federated learning train a model when organizations keep their training records separate?","expected_ids":["ico-federated-learning"]},
+  {"query":"Can a zero-knowledge proof establish an age threshold without revealing the person's age?","expected_ids":["ico-zero-knowledge-proofs"]},
+  {"query":"How do input privacy and output privacy protect different parts of an analysis?","expected_ids":["ico-input-output-privacy"]},
+  {"query":"Does using a privacy-enhancing technology automatically make personal data anonymous?","expected_ids":["ico-pets-not-automatic-anonymity"]},
+  {"query":"How should a differential privacy budget account for repeated analyses of the same data?","expected_ids":["nist-dp-repeated-releases"]},
+  {"query":"What conditions does FERPA set for codes on de-identified student research data?","expected_ids":["ed-ferpa-record-codes"]},
+  {"query":"Which Connecticut agencies tested privacy-preserving linkage for crossover youth?","expected_ids":["mdi-ct-linkage-overview"]},
+  {"query":"What did Galois and the U.S. Department of Education test with secure multiparty computation?","expected_ids":["mdi-ed-mpc-overview"]},
+  {"query":"Which America's DataHub award planned open-source federal privacy-preserving record linkage?","expected_ids":["adh-pprl2-award"]},
+  {"query":"Which America's DataHub award studied synthetic data utility and privacy risk at large scale?","expected_ids":["adh-synthetic-award"]}
 ]
