@@ -17,9 +17,9 @@ const CASES = Object.freeze({
     summary: 'Arkansas tested Linkja on synthetic records. Its report warns that rule-based typo handling is not full probabilistic linkage.'
   },
   cleanRoom: {
-    sourceId: 'mdi-nysed-clean-room-overview',
+    sourceId: 'mdi-nysed-report-workflow',
     name: 'NYSED',
-    summary: 'NYSED and MDI tested a Snowflake clean room for hands-off, multi-agency linkage. The public overview gives no performance results.'
+    summary: 'NYSED tested a Snowflake clean room with fake education, labor, and DMV data. Agencies approved one linkage template; the pilot exported tokens and match metadata, not PII.'
   }
 });
 

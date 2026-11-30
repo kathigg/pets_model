@@ -6,7 +6,8 @@ const hosts = new Set(['mdi.georgetown.edu', 'www.nist.gov', 'csrc.nist.gov', 'n
 const publicReportShares = new Set([
   '/s/vid4zxlg2khg79v8vrjsjbym1g25c04w', // DC ETEP, linked from MDI's public use-case page
   '/s/1scuwwt0yynk31nbgzpvl87ucfb99rlg', // Arkansas
-  '/s/azphzj3777cbxbhtx0m1qetdwiq5pckx'  // NSWERS
+  '/s/azphzj3777cbxbhtx0m1qetdwiq5pckx', // NSWERS
+  '/s/1v9apf3wrufxer0ukcyievbxwres6x73'  // NYSED, linked from MDI's public use-case page
 ]);
 const jurisdictions = new Set(['US', 'UK', 'international']);
 const sourceRoles = new Set(['case_study', 'technical_guidance', 'legal_guidance', 'research_evidence', 'institutional_context']);

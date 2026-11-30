@@ -9,7 +9,8 @@ const index = createIndex(corpus);
 test('public corpus has unique source chunks and no private inventory URLs', () => {
   assert.ok(corpus.length >= 30);
   assert.equal(new Set(corpus.map(x => x.id)).size, corpus.length);
-  const publishedReports = new Set(['vid4zxlg2khg79v8vrjsjbym1g25c04w', '1scuwwt0yynk31nbgzpvl87ucfb99rlg', 'azphzj3777cbxbhtx0m1qetdwiq5pckx']);
+  assert.doesNotMatch(JSON.stringify(corpus), /Gates4 Grant Details|NYSED-MDI Running Meeting Notes|MDI_Del19_Pilot 2 Report_NYSED|docs\.google\.com|drive\.google\.com/i);
+  const publishedReports = new Set(['vid4zxlg2khg79v8vrjsjbym1g25c04w', '1scuwwt0yynk31nbgzpvl87ucfb99rlg', 'azphzj3777cbxbhtx0m1qetdwiq5pckx', '1v9apf3wrufxer0ukcyievbxwres6x73']);
   for (const doc of corpus) {
     assert.match(doc.url, /^https:\/\//);
     assert.doesNotMatch(doc.url, /docs\.google\.com|drive\.google\.com/i);
@@ -81,7 +82,9 @@ test('published pilot passages answer report-specific questions', () => {
   const cases = [
     ['Why did DC ETEP need an intermediate TANF file?', 'mdi-dc-report-triangulation'],
     ['What did Arkansas Linkja do with missing input attributes?', 'mdi-ar-report-linkja-results'],
-    ['What did NSWERS need to preserve in synthetic longitudinal data?', 'mdi-nswers-report-utility']
+    ['What did NSWERS need to preserve in synthetic longitudinal data?', 'mdi-nswers-report-utility'],
+    ['How did NYSED use Snowflake clean rooms for probabilistic cross-agency linkage?', 'mdi-nysed-report-workflow'],
+    ['What did NYSED find when it tested clean-room linkage on fake data?', 'mdi-nysed-report-evaluation']
   ];
   for (const [question, expected] of cases) {
     assert.ok(retrieve(index, question, { limit: 5 }).some(x => x.document.id === expected), question);

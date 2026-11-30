@@ -17,6 +17,8 @@
   {"query":"What is the difference between synthpop and tidysynthesis?","expected_ids":["cran-synthpop-package","cran-tidysynthesis-package"]},
   {"query":"whats the difference between synhpop and tidy synethesis","expected_ids":["cran-synthpop-package","cran-tidysynthesis-package"]},
   {"query":"What did NYSED test with MDI for cross-agency linkage?","expected_ids":["mdi-nysed-clean-room-overview"]},
+  {"query":"How did NYSED use Snowflake clean rooms for probabilistic cross-agency linkage?","expected_ids":["mdi-nysed-report-workflow"]},
+  {"query":"What did NYSED find when it tested clean-room linkage on fake data?","expected_ids":["mdi-nysed-report-evaluation"]},
   {"query":"How does the quality of linkage variables affect false and missed matches?","expected_ids":["uk-linkage-quality-assessment"]},
   {"query":"Can fully homomorphic encryption let a service compute on records without decrypting them?","expected_ids":["nist-crypto-fhe"]},
   {"query":"How does federated learning train a model when organizations keep their training records separate?","expected_ids":["ico-federated-learning"]},

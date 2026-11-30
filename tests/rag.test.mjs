@@ -171,7 +171,7 @@ test('linkage-variable advice can cite relevant public pilots after general guid
     { text: 'The matching method also changes what kinds of errors can be handled.', source_ids: [ids[1]] },
     { text: 'Arkansas tested full name, birth date and SSN on synthetic records.', source_ids: [ids[2]] },
     { text: 'D.C. bridged different schemas with two exact PSI joins on mock data.', source_ids: [ids[4]] },
-    { text: 'The public NYSED overview describes a clean-room pilot but does not name matching fields.', source_ids: [ids[5]] }
+    { text: 'The public NYSED report describes fake-data probabilistic linkage without claiming production accuracy.', source_ids: [ids[5]] }
   ]);
   const response = await answerWithRag({ message: "what's the best practice linkage variable in cross agency", intent: 'learn' },
     { apiKey: 'test-key', fetchImpl: model.fetchImpl });
@@ -181,7 +181,7 @@ test('linkage-variable advice can cite relevant public pilots after general guid
   assert.match(prompt, /no single field is best/);
   assert.match(prompt, /uk-linkage-quality-assessment/);
   assert.match(prompt, /mdi-ar-report-linkja-results|mdi-dc-report-triangulation/);
-  assert.match(prompt, /mdi-nysed-clean-room-overview/);
+  assert.match(prompt, /mdi-nysed-report-workflow/);
   assert.match(prompt, /Skip pilot examples for simple definitions or weak matches/);
 });
 
@@ -249,6 +249,19 @@ test('Nebraska answer receives concrete public report passages', async () => {
   assert.match(prompt, /Distinguish planned evaluation from completed results/);
 });
 
+test('NYSED pilot answer uses the public report and excludes internal notes', async () => {
+  const model = recordingModel(ids => [
+    { text: 'NYSED tested probabilistic linkage on fake data in a clean room.', source_ids: [ids[0]] }
+  ]);
+  const response = await answerWithRag({
+    message: 'What did NYSED find when it tested clean-room linkage on fake data?', intent: 'learn'
+  }, { apiKey: 'test-key', fetchImpl: model.fetchImpl });
+  assert.equal(response.status, 'ok');
+  const prompt = model.calls[0].body.contents[0].parts[0].text;
+  assert.match(prompt, /mdi-nysed-report-evaluation/);
+  assert.doesNotMatch(prompt, /NYSED-MDI Running Meeting Notes|Gates4 Grant Details/);
+});
+
 test('recent chat context includes four exchanges without stale turns', async () => {
   const model = recordingModel(ids => [{ text: 'A privacy budget accounts for repeated releases.', source_ids: [ids[0]] }]);
   const context = Array.from({ length: 10 }, (_, i) => ({ role: i % 2 ? 'assistant' : 'user', text: `turn-${i} ${'x'.repeat(450)}` }));
@@ -272,7 +285,7 @@ test('a linkage example follow-up retrieves detailed MDI public cases', async ()
   assert.equal(response.status, 'ok');
   const prompt = model.calls[0].body.contents[0].parts[0].text;
   assert.match(prompt, /mdi-dc-report-triangulation/);
-  assert.match(prompt, /mdi-nysed-clean-room-overview/);
+  assert.match(prompt, /mdi-nysed-report-workflow/);
   assert.doesNotMatch(prompt, /NYSED-MDI Running Meeting Notes/);
 });
 
@@ -288,7 +301,7 @@ test('similar MDI case follows the described task, not just the agency name', ()
   assert.equal(relatedMdiCase(assessCase({ ...linkage, match: 'fuzzy' }), 'Link agency records')?.sourceId,
     'mdi-ar-report-probabilistic-gap');
   assert.equal(relatedMdiCase(assessCase({ ...linkage, match: 'exact' }), 'Try a clean room for linkage')?.sourceId,
-    'mdi-nysed-clean-room-overview');
+    'mdi-nysed-report-workflow');
 });
 
 test('synthetic-data advice leaves the MDI example to a separate linked card', async () => {
